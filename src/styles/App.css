@@ -1,0 +1,235 @@
+.app {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.game-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 900px;
+  width: 100%;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.game-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 42px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ff6b6b 0%, #4ecdc4 25%, #ffe66d 50%, #95e1d3 75%, #ff6b6b 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 3s ease infinite;
+  text-shadow: none;
+  letter-spacing: 4px;
+  filter: drop-shadow(0 0 30px rgba(78, 205, 196, 0.3));
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 200% center;
+  }
+}
+
+.board-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.game-footer {
+  text-align: center;
+  margin-top: 15px;
+}
+
+.game-footer p {
+  font-size: 14px;
+  color: #a0a0b0;
+  letter-spacing: 1px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 850px) {
+  .game-container {
+    transform: scale(0.85);
+    transform-origin: center center;
+  }
+}
+
+@media (max-width: 700px) {
+  .game-container {
+    transform: scale(0.65);
+  }
+}
+
+@media (max-width: 550px) {
+  .game-container {
+    transform: scale(0.5);
+  }
+}
+
+/* Ball trail effect */
+.ball-trail {
+  pointer-events: none;
+  transition: opacity 0.1s ease;
+}
+
+/* Bumper hit animation */
+.bumper-hit {
+  animation: bumperHit 0.2s ease-out;
+}
+
+@keyframes bumperHit {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Bumper active state */
+.bumper-active {
+  animation: bumperPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes bumperPulse {
+  0%, 100% {
+    box-shadow: 0 0 20px var(--glow-color), 0 0 40px var(--glow-color);
+  }
+  50% {
+    box-shadow: 0 0 40px var(--glow-color), 0 0 80px var(--glow-color), 0 0 100px var(--glow-color);
+  }
+}
+
+/* Word animations */
+.word-active {
+  animation: wordPulse 1s ease-in-out infinite;
+}
+
+@keyframes wordPulse {
+  0%, 100% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+.word-completed {
+  opacity: 0.4;
+}
+
+/* Launch button hover effect */
+.launch-button:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px currentColor, 0 0 80px currentColor;
+}
+
+.launch-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+/* Score animation */
+.score-value {
+  transition: transform 0.1s ease;
+}
+
+.score-value.updated {
+  animation: scoreUpdate 0.3s ease-out;
+}
+
+@keyframes scoreUpdate {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Combo badge animation */
+.combo-badge {
+  animation: comboAppear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes comboAppear {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Current POS indicator */
+.current-pos {
+  transition: all 0.3s ease;
+}
+
+/* Word underline glow */
+.word-underline {
+  animation: underlinePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes underlinePulse {
+  0%, 100% {
+    opacity: 0.8;
+    box-shadow: 0 0 10px currentColor;
+  }
+  50% {
+    opacity: 1;
+    box-shadow: 0 0 20px currentColor, 0 0 30px currentColor;
+  }
+}
+
+/* Grid overlay pulse effect */
+.grid-overlay {
+  animation: gridPulse 4s ease-in-out infinite;
+}
+
+@keyframes gridPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Background ambient animation */
+.board-background {
+  animation: ambientPulse 8s ease-in-out infinite;
+}
+
+@keyframes ambientPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
